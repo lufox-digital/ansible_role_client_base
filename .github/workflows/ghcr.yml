@@ -3,6 +3,8 @@ name: Build and publish Docker container image to GitHub's container registry
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'  # weekly, to pick up new Alpine packages
   push:
     branches:
       - 'main'
@@ -47,12 +49,10 @@ jobs:
         type=ref,event=tag
         type=ref,event=pr
         type=raw,value=latest
-      # This workflow has no `schedule` trigger, so workflow_dispatch is the
-      # only way to force a refresh of the `devture/ansible:latest` base
-      # image and its OS packages. With cache-from that run would restore the
-      # previous layer chain and rebuild nothing, so the cache is disabled
-      # for manual runs and used for push/PR runs.
-      cache: ${{ github.event_name != 'workflow_dispatch' }}
+      # The weekly and the manual run refresh the OS packages. With cache-from
+      # they would restore the previous layer chain and rebuild nothing, so the
+      # cache is used for push and pull request runs only.
+      cache: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
   # GitHub-issued, Sigstore-signed SLSA build provenance — the successor of
   # the removed actions/attest-build-provenance step. It lives in its own
