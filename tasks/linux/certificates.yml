@@ -1,4 +1,13 @@
 ---
+- name: "Certificates | Refuse an address that nothing verifies"
+  ansible.builtin.assert:
+    that: >-
+      (item.url | default(item)) is match('https://')
+      or item.checksum | default('', true) is match('^sha256:[0-9a-fA-F]{64}$')
+    fail_msg: "Use an https address, or give a mapping with url and a complete sha256 checksum."
+    quiet: true
+  loop: "{{ certificate_urls | default([]) }}"
+
 - name: "Certificates | Create a directory for root only"
   ansible.builtin.file:
     path: /var/lib/client-base/certificates
@@ -6,6 +15,7 @@
     owner: root
     group: root
     mode: '0700'
+  register: certificate_directory
 
 # An entry is an address, or a mapping with `url` and `checksum`. The checksum
 # is for a server whose own authority this client does not trust yet: only a
@@ -20,6 +30,8 @@
     mode: '0600'
     validate_certs: "{{ item.checksum | default('', true) is not match('^sha256:[0-9a-fA-F]{64}$') }}"
   loop: "{{ certificate_urls | default([]) }}"
+  # In check mode, a new directory does not exist yet, and get_url needs it.
+  when: not (ansible_check_mode and certificate_directory is changed)
   notify: "Update CA certificates"
 
 - name: "CA helper package | Install libnss3-tools for certificate import"
