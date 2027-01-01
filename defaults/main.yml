@@ -2,9 +2,7 @@
 domainname: "local"
 hostname: "xyz"
 adminname: admin
-adminpassword: "Newpassword123$"
 username: "newuser"
-userpassword: "newuserpassword"
 skip_check_prompts: false
 
 ca_helper_package:

@@ -8,6 +8,9 @@
     # Full app list would consume too much space in CI runners.
     flatpak_apps:
       - {id: "org.gnome.Calculator", name: "GNOME Calculator"}
+    # Throwaway values for the test containers.
+    adminpassword: molecule-admin
+    userpassword: molecule-user
     certificate_urls:
       - "https://letsencrypt.org/certs/isrgrootx1.pem"
       - url: "https://letsencrypt.org/certs/isrg-root-x2.pem"
