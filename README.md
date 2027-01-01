@@ -33,6 +33,7 @@ Ansible >= 2.16.0
 | `adminpassword` | `Newpassword123$` | Client's administrator password. |
 | `username` | `newuser` | Name for the new user. |
 | `userpassword` | `newuserpassword` | Password for the new user. |
+| `certificate_urls` | `[]` | Certificate authorities to install: a list of addresses. The download verifies the TLS certificate of the server. For a server that the client does not trust yet, give a mapping with `url` and `checksum: "sha256:<64 hex digits>"` in place of the address. |
 | `force_libssl_downgrade` | `false` | To determine if uninstalling the libssl-dev package is forced. |
 | `skip_check_prompts` | `false` | To skip user prompts. Only set to true in the testplaybook. |
 

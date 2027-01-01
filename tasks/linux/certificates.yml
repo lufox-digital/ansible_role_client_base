@@ -1,11 +1,24 @@
 ---
+- name: "Certificates | Create a directory for root only"
+  ansible.builtin.file:
+    path: /var/lib/client-base/certificates
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+# An entry is an address, or a mapping with `url` and `checksum`. The checksum
+# is for a server whose own authority this client does not trust yet: only a
+# complete SHA-256 value takes the place of the TLS verification.
 - name: "Certificates | Download and install trusted CAs"
   ansible.builtin.get_url:
-    url: "{{ item }}"
-    dest: "/tmp/{{ item | basename }}"
+    url: "{{ item.url | default(item) }}"
+    dest: "/var/lib/client-base/certificates/{{ item.url | default(item) | basename }}"
+    force: true
+    checksum: "{{ item.checksum | default(omit, true) }}"
     owner: "root"
-    mode: '0644'
-    validate_certs: false
+    mode: '0600'
+    validate_certs: "{{ item.checksum | default('', true) is not match('^sha256:[0-9a-fA-F]{64}$') }}"
   loop: "{{ certificate_urls | default([]) }}"
   notify: "Update CA certificates"
 
@@ -23,7 +36,7 @@
     loop_var: certificate_url
     extended: true
   environment:
-    CERTIFICATE_PATH: "/tmp/{{ certificate_url | basename }}"
+    CERTIFICATE_PATH: "/var/lib/client-base/certificates/{{ certificate_url.url | default(certificate_url) | basename }}"
   when: certificate_urls | length > 0
   become: true
   changed_when: false

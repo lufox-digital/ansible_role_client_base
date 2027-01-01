@@ -8,6 +8,10 @@
     # Full app list would consume too much space in CI runners.
     flatpak_apps:
       - {id: "org.gnome.Calculator", name: "GNOME Calculator"}
+    certificate_urls:
+      - "https://letsencrypt.org/certs/isrgrootx1.pem"
+      - url: "https://letsencrypt.org/certs/isrg-root-x2.pem"
+        checksum: "sha256:a13d881e11fe6df181b53841f9fa738a2d7ca9ae7be3d53c866f722b4242b013"
   tasks:
     - name: Testing role
       ansible.builtin.include_role:
