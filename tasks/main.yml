@@ -1,3 +1,11 @@
 ---
+- name: Check that both account passwords are set
+  ansible.builtin.assert:
+    that:
+      - adminpassword | default('', true) | length > 0
+      - userpassword | default('', true) | length > 0
+    fail_msg: "Set adminpassword and userpassword. The role has no default for them."
+    quiet: true
+
 - name: Include tasks for setting up the Linux environment
   ansible.builtin.include_tasks: linux.yml

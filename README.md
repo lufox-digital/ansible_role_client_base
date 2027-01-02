@@ -30,9 +30,9 @@ Ansible >= 2.16.0
 | `hostname` | `iot-xx` | Desired client hostname. |
 | `domainname` | `example.com` | Client's domain name to get the FQDN. |
 | `adminname` | `admin` | Desired admin name. |
-| `adminpassword` | `Newpassword123$` | Client's administrator password. |
+| `adminpassword` | none, required | Client's administrator password. |
 | `username` | `newuser` | Name for the new user. |
-| `userpassword` | `newuserpassword` | Password for the new user. |
+| `userpassword` | none, required | Password for the new user. |
 | `certificate_urls` | `[]` | Certificate authorities to install: a list of `https` addresses. The download verifies the TLS certificate of the server. For an `http` address, or a server that the client does not trust yet, give a mapping with `url` and `checksum: "sha256:<64 hex digits>"`. Take the checksum from another source than the download. |
 | `force_libssl_downgrade` | `false` | To determine if uninstalling the libssl-dev package is forced. |
 | `skip_check_prompts` | `false` | To skip user prompts. Only set to true in the testplaybook. |
